@@ -4,6 +4,8 @@
 *.zip
 *.exe
 *.sha256
+*.run
+SHA256SUMS
 
 # Local publishing tools, duplicate guide, test images and superseded beta material.
 /upload.sh
