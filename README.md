@@ -108,7 +108,7 @@ On Wayland, use **Open image**; drag-and-drop remains limited.
 ## Contributors
 
 UpScape is built and maintained by [S.F. / WaveboSF](https://github.com/WaveboSF),
-with plenty of help from **Anthropic Claude** and [**OpenAI Codex**](https://github.com/codex).
+with plenty of help from [**Anthropic Claude**](https://github.com/claude) and [**OpenAI Codex**](https://github.com/codex).
 These advanced coding tools are part of the daily toolbox—from turning ideas
 into code to tracking down stubborn bugs, testing and writing the docs. The
 maintainer sets the direction, decides what ships—and occasionally says,
