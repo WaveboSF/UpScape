@@ -3,3 +3,5 @@
 *.sh text eol=lf
 *.md text eol=lf
 *.png binary
+# Preserve the mixed line endings of the bundled upstream notice.
+LICENSES/OIDN/third-party-programs.txt -text

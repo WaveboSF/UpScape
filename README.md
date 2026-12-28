@@ -1,31 +1,56 @@
-# UpScape 1.10
+# UpScape 1.11
 
-**A desktop image upscaler for Windows, macOS and Linux.** Enlarge photos and other
-images with AI or classical filters, blend their results, and compare alternatives
-before saving. Microscopy and object images are among its uses.
+**Enlarge photos and reduce noise on Windows, macOS and Linux.** Compare three
+results with the original before you save. UpScape works offline with the
+included models and needs no Python installation.
 
-**[Download UpScape 1.10](https://github.com/WaveboSF/UpScape/releases/tag/v1.10)**
+## Download UpScape 1.11
+
+| Platform | Installer |
+| --- | --- |
+| Windows 10/11 x64 | [Windows setup](https://github.com/WaveboSF/UpScape/releases/download/v1.11/UpScape-1.11-windows-x64-setup.exe) |
+| macOS 14+ on Apple silicon | [Mac setup](https://github.com/WaveboSF/UpScape/releases/download/v1.11/UpScape-1.11-macOS-arm64-Setup.zip) |
+| Linux x86-64 with glibc 2.43+ | [Linux setup](https://github.com/WaveboSF/UpScape/releases/download/v1.11/UpScape-1.11-linux-x86_64-Setup.run) |
+
+[Installation and requirements](INSTALL.md) · [SHA-256 checksums](docs/SHA256SUMS-1.11.txt) · [Release notes](https://github.com/WaveboSF/UpScape/releases/tag/v1.11)
+
+Windows requires the Microsoft Visual C++ Redistributable (x64), version
+14.44.35211 or later. Each installer includes the OIDN3 libraries and models,
+seven original weights for AI upscaling and six prepared model bundles.
+
+## What is OIDN3?
+
+[Intel Open Image Denoise 3 (OIDN 3)](https://github.com/RenderKit/oidn/tree/oidn3)
+is an open-source library that uses trained neural networks to reduce image
+noise. Intel originally developed it for ray-traced images. UpScape brings the
+photo filter from [Ocellux 0.31AI](https://github.com/WaveboSF/Ocellux/releases/tag/v0.31AI)
+to **Classical Mode**. The filter is based on KI Denoiser 0.1.
+
+Thanks to **Intel** for Open Image Denoise 3 (alpha) and its trained models,
+and to **ZDisket** for the [unofficial Vulkan port](https://github.com/ZDisket/oidn3-vulkan).
+[Credits and licences](LICENSES/OIDN/)
+
+### Try the denoiser
+
+1. Open a photo in **Classical Mode**. All seven filters are visible in each
+   comparison menu and under **2. Model**. Choose **OIDN3 denoiser**.
+2. Set **Final factor** to **1×** to keep the original dimensions. At larger
+   sizes UpScape reduces noise first, then enlarges the image with Lanczos.
+3. For a side-by-side comparison, choose OIDN3 in all three panes. Set
+   **Strength** to **50%**, **75%** and **100%** and leave **Blend** at
+   **1.000**. Look at fine details in each result next to the original.
+
+Each pane has its own **Strength** setting from 50% to 100% (default 100%).
+The control under **2. Model** follows the selected pane. **Blend** adjusts the
+result after scaling. Right-click a pane to save its result.
+
+**Hardware for OIDN3** — The filter requires an NVIDIA RTX GPU with Vulkan on
+Windows and Linux. On Apple silicon it uses the included MoltenVK library.
+The other six classical filters work without OIDN3.
 
 ![UpScape 1.10 compares a parrot photo in four panes in Classical Mode](docs/images/upscape-1.10-linux.png)
 
 *UpScape 1.10 on Linux compares Nearest, Lanczos2 and Mitchell-Netravali with the original in Classical Mode.*
-
-| Platform | Download | Checksum |
-|---|---|---|
-| Windows 10/11, x64 | [Installer](https://github.com/WaveboSF/UpScape/releases/download/v1.10/UpScape-1.10-windows-x64-setup.exe) | [SHA-256](https://github.com/WaveboSF/UpScape/releases/download/v1.10/UpScape-1.10-windows-x64-setup.exe.sha256) |
-| Linux, x86-64, glibc 2.43+ | [Setup (.run)](https://github.com/WaveboSF/UpScape/releases/download/v1.10/UpScape-1.10-linux-x86_64-Setup.run) | [SHA-256](https://github.com/WaveboSF/UpScape/releases/download/v1.10/UpScape-1.10-linux-x86_64-Setup.run.sha256) |
-| Linux, x86-64, glibc 2.43+ | [Portable archive (.tar.gz)](https://github.com/WaveboSF/UpScape/releases/download/v1.10/UpScape-1.10-linux-x86_64.tar.gz) | [SHA-256](https://github.com/WaveboSF/UpScape/releases/download/v1.10/UpScape-1.10-linux-x86_64.tar.gz.sha256) |
-| macOS 14+, Apple silicon | [Setup (.zip)](https://github.com/WaveboSF/UpScape/releases/download/v1.10/UpScape-1.10-macOS-arm64-Setup.zip) | [SHA-256](https://github.com/WaveboSF/UpScape/releases/download/v1.10/UpScape-1.10-macOS-arm64-Setup.zip.sha256) |
-
-Each download includes the program, its inference runtime, seven redistributable
-original weight files and six prepared model bundles. The baseline works offline
-once system prerequisites are met and runs without Python. Windows requires the separately available
-Microsoft Visual C++ Redistributable (x64), version 14.44.35211 or later.
-[Installation and requirements](INSTALL.md)
-
-## Checksums
-
-Verify your download against its `.sha256` file. The combined list covers all four packages. [SHA256SUMS](https://github.com/WaveboSF/UpScape/releases/download/v1.10/SHA256SUMS)
 
 ## Works with Ocellux
 
@@ -36,17 +61,14 @@ the original first. [Ocellux](https://github.com/WaveboSF/Ocellux)
 
 ## Format limits
 
-WebP is limited in this build for patent and licence reasons: WebP pictures open, but UpScape does not save as WebP.
+UpScape opens WebP pictures. Saving as WebP is disabled in this build for patent and licence reasons.
 
 ## AI hardware and processing time
 
-**AI mode places higher demands on your hardware than classical filters.**
-Without a compatible GPU and working GPU acceleration, processing runs on the
-CPU and can take many minutes or considerably longer, especially with large
-images, demanding models, Variants or Batch jobs. Long calculation times on
-such systems are expected; a GPU being present does not necessarily mean that
-UpScape can use it. Check **Info > System info** and the processing log for the
-available hardware and the backend actually used.
+AI upscaling can run on the CPU when GPU acceleration is unavailable.
+Large images, demanding models, Variants and Batch jobs can then take many
+minutes or longer. Check **Info > System info** and the processing log to see
+which hardware UpScape detected and which backend it used.
 
 ## Blend and Variants
 
@@ -58,7 +80,7 @@ adjust the share before saving.
 It can require substantial processing time and memory. Without a usable GPU,
 at least eight verified physical CPU cores are required and a warning is shown.
 
-## What changed since 1.09
+## Changes in 1.10
 
 - **F9** saves a numbered copy using the next free name, such as `photo_001.png`.
   Batch and command-line automatic naming protect originals and other existing files.
@@ -94,7 +116,7 @@ See the release notes for [1.10](docs/RELEASE_NOTES_1.10.md) and [1.09](docs/REL
 
 See the [1.08 release notes](docs/RELEASE_NOTES_1.08.md).
 
-## Platform support
+## AI upscaling support
 
 | Platform | CPU processing | Optional GPU processing |
 |---|---|---|
@@ -115,6 +137,11 @@ maintainer sets the direction, decides what ships—and occasionally says,
 “No, that’s not what I meant,” because otherwise we’d hit an iceberg.
 
 ## Models, licences and acknowledgements
+
+Intel Open Image Denoise and its network weights © Intel Corporation.
+Vulkan additions © 2026 ZDisket. See the [Apache 2.0 licence](LICENSES/OIDN/LICENSE.txt),
+[network weights licence](LICENSES/OIDN/weights/LICENSE.txt) and
+[Ocellux MIT licence](LICENSES/OIDN/Ocellux-MIT.txt).
 
 The Graphics Interchange Format(c) is the Copyright property of CompuServe Incorporated. GIF(sm) is a Service Mark property of CompuServe Incorporated.
 

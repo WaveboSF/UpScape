@@ -1,0 +1,5 @@
+The Apple Silicon build uses ZDisket/oidn3-vulkan and MoltenVK (Apache-2.0).
+It modifies the OIDN Vulkan integer convolution shader to use fixed upper
+bounds for private arrays for compatibility with Metal. The bundled
+libraries have local install names and ad hoc signatures.
+Vulkan headers copyright 2014-2024 The Khronos Group Inc. (Apache-2.0).

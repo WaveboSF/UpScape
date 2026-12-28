@@ -1,0 +1,7 @@
+Thank you to Intel for Open Image Denoise 3 alpha and its trained models.
+Thank you to ZDisket for the unofficial Vulkan port (Apache-2.0).
+https://github.com/ZDisket/oidn3-vulkan/tree/3b14ebc78fcdcc1868d96edeb2a87dd73e4e045a
+Intel Open Image Denoise and weights copyright Intel Corporation.
+Vulkan additions copyright 2026 ZDisket.
+Vulkan headers copyright 2014-2024 The Khronos Group Inc. (Apache-2.0).
+UpScape adapts the Ocellux photo filter from KI Denoiser 0.1 to Float32 colour and greyscale. See Ocellux-MIT.txt. The runtime loads from the application package.

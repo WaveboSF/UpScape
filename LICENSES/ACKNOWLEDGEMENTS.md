@@ -1,5 +1,10 @@
 # Acknowledgements
 
+## OIDN3 denoiser
+
+Thanks to Intel for Open Image Denoise 3 and its trained models, and to
+ZDisket for the unofficial Vulkan port. See the [OIDN3 credits and licences](OIDN/).
+
 ## Upscayl: inspiration and selected aspects of model research
 
 [Upscayl](https://github.com/upscayl/upscayl) was one of the inspirations for

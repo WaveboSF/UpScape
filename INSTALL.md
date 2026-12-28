@@ -1,10 +1,11 @@
-# Installing UpScape 1.10
+# Installing UpScape 1.11
 
 ## Downloads and checksums
 
-Download the package for your operating system and its matching `.sha256` file.
-The release also provides `SHA256SUMS` with the hashes for all four packages.
-[UpScape 1.10 release](https://github.com/WaveboSF/UpScape/releases/tag/v1.10)
+Download the installer for your operating system from the
+[UpScape 1.11 release](https://github.com/WaveboSF/UpScape/releases/tag/v1.11).
+Before running it, compare the SHA-256 hash from the command for your platform
+below with the entry for that filename in the [checksum list](docs/SHA256SUMS-1.11.txt).
 
 ## Requirements
 
@@ -13,14 +14,17 @@ The release also provides `SHA256SUMS` with the hashes for all four packages.
 | OS / architecture | Windows 10/11, x64; DirectML requires Windows 10 1903 or later | x86-64 distribution with glibc 2.43+ and libstdc++ providing GLIBCXX 3.4.22 | macOS 14 or later on Apple silicon (M1 or later) |
 | Inference runtime | Included: ONNX Runtime 1.24.4 / DirectML | Included: ONNX Runtime 1.31.0, CPU and CUDA providers | Included: ONNX Runtime 1.31.0, CPU and CoreML |
 | Mandatory runtime support | Microsoft Visual C++ Redistributable (x64), version 14.44.35211 or later, installed separately | System loader and graphical desktop support; the checker reads the actual ELF requirements | Nothing beyond macOS |
-| Optional GPU | Compatible DirectX 12 adapter and current driver | NVIDIA driver supporting CUDA 13, plus CUDA 13 and cuDNN 9 libraries | CoreML uses the Mac's GPU and Neural Engine where macOS chooses |
-| First-use models | Seven original weights and six prepared bundles included | Seven original weights and six prepared bundles included | Seven original weights and six prepared bundles included |
+| Optional GPU for AI upscaling | Compatible DirectX 12 adapter and current driver | NVIDIA driver supporting CUDA 13, plus CUDA 13 and cuDNN 9 libraries | CoreML uses the Mac's GPU and Neural Engine where macOS chooses |
+| OIDN3 denoiser | NVIDIA RTX with Vulkan | NVIDIA RTX with Vulkan | Apple silicon with bundled MoltenVK |
+| AI upscaling models | Seven original weights and six prepared bundles included | Seven original weights and six prepared bundles included | Seven original weights and six prepared bundles included |
 | Internet / Python | Neither required for the bundled baseline once the Visual C++ runtime is installed | Neither required for the bundled baseline | Neither required for the bundled baseline |
 
 Available RAM and GPU memory determine usable image/tile sizes. Start with a
 small image. GPU discovery alone does not prove that a model calculation works.
-CPU processing remains available without optional GPU components. These builds
-do not provide Linux AMD/Intel GPU compute or Windows CUDA.
+AI upscaling and the six classical resizing filters can run on the CPU.
+The OIDN3 denoiser requires the GPU listed above. Its libraries and trained
+models are included. See [OIDN3 credits and licences](LICENSES/OIDN/).
+These builds do not provide Linux AMD/Intel GPU compute or Windows CUDA.
 
 CPU execution reserves the scheduling capacity of two physical cores when
 topology is known; otherwise it uses the logical count minus two, with at least
@@ -32,14 +36,13 @@ replacement for a dedicated GPU. No future CPU generation is guaranteed here.
 
 ## Windows
 
-1. Verify the installer against its checksum:
+1. Check the Windows installer's SHA-256 hash.
 
    ```powershell
-   certutil -hashfile UpScape-1.10-windows-x64-setup.exe SHA256
+   certutil -hashfile UpScape-1.11-windows-x64-setup.exe SHA256
    ```
 
-   Compare the hash with the `.sha256` file.
-2. Run `UpScape-1.10-windows-x64-setup.exe`. The installer is currently unsigned;
+2. Run `UpScape-1.11-windows-x64-setup.exe`. The installer is currently unsigned;
    Windows may display a SmartScreen warning. Verify the download before choosing
    to continue.
 3. If UpScape is already registered, choose **Yes** to update it in its existing
@@ -63,18 +66,22 @@ removal. It asks before removing user settings and downloaded models.
 
 ## Linux
 
-The setup is one file, `UpScape-1.10-linux-x86_64-Setup.run`. It installs UpScape
-for you, without administrator rights:
+The setup installs UpScape for your account without administrator rights.
 
-1. Verify the download, then allow it to run as a program (in the file's
-   properties, or with `chmod +x`):
+1. Check the Linux installer's SHA-256 hash.
 
    ```sh
-   sha256sum -c UpScape-1.10-linux-x86_64-Setup.run.sha256
-   chmod +x UpScape-1.10-linux-x86_64-Setup.run
+   sha256sum UpScape-1.11-linux-x86_64-Setup.run
    ```
 
-2. Start it (double-click, or `./UpScape-1.10-linux-x86_64-Setup.run`). Its window
+   If the hash matches, allow the file to run as a program in its properties
+   or run this command.
+
+   ```sh
+   chmod +x UpScape-1.11-linux-x86_64-Setup.run
+   ```
+
+2. Start it (double-click, or `./UpScape-1.11-linux-x86_64-Setup.run`). Its window
    proposes `~/.local/opt/UpScape`; **Browse** chooses another folder. **Install**
    first checks every file of the setup against its checksum, unpacks UpScape,
    runs the read-only prerequisite check on that copy and only then puts it in
@@ -92,39 +99,10 @@ An earlier UpScape that you unpacked from an archive stays where it is; the new
 menu entry starts the installed one. Remove the old folder when you no longer
 need it.
 
-### Alternative: the archive
-
-1. Verify and unpack the archive:
-
-   ```sh
-   sha256sum -c UpScape-1.10-linux-x86_64.tar.gz.sha256
-   mkdir -p UpScape-1.10-linux-x86_64
-   tar -xzf UpScape-1.10-linux-x86_64.tar.gz --strip-components=1 -C UpScape-1.10-linux-x86_64
-   cd UpScape-1.10-linux-x86_64
-   ```
-
-2. Run the read-only prerequisite checker and start the program:
-
-   ```sh
-   ./check-system.sh --report UpScape-system-report.md
-   ./UpScape.sh
-   ```
-
-   Use a new report filename; reports do not overwrite existing files.
-3. Optional desktop/menu shortcuts:
-
-   ```sh
-   ./install-desktop-icon.sh
-   ```
-
-   The script checks mandatory requirements before changing launchers. Existing
-   launchers pointing elsewhere remain unless `--replace` is used, which keeps a
-   backup. After moving the program folder, recreate its launchers.
-
-Keep the whole unpacked folder together, including `onnx/`, `weights/`, runtime,
-data and `LICENSES/`. This build requires glibc 2.43 or newer; older distributions
-cannot run it. Settings are in `~/.config/upscape`; optional downloaded model
-data is in `~/.local/share/upscape`.
+Keep the files in the installation folder together, including `onnx/`, `weights/`,
+the runtime, data and `LICENSES/`. This build requires glibc 2.43 or newer.
+Settings are in `~/.config/upscape` and optional downloaded model data is in
+`~/.local/share/upscape`.
 
 For CUDA, install compatible NVIDIA driver/CUDA 13/cuDNN 9 components through
 their supported distribution channels. UpScape does not install a driver or
@@ -136,19 +114,17 @@ installation as `cuda-libs` beside the launcher. You can name it explicitly:
 ```
 
 `UPSCAPE_CUDA_LIBS` can also name library directories, separated by colons.
-An explicitly selected unavailable GPU reports an error; automatic selection
-can use CPU and names the reason in the log. On Wayland use **Open image**
-instead of drag-and-drop.
-
-To remove shortcuts, use `./uninstall-desktop-icon.sh`. Then remove the unpacked
-folder; retain or remove your personal settings/model folders as you choose.
+For AI upscaling, automatic selection can use the CPU and logs the reason.
+Selecting an unavailable GPU explicitly produces an error. On Wayland use
+**Open image** instead of drag-and-drop.
 
 ## macOS
 
-1. Verify the download, then double-click it to extract **UpScape Setup**:
+1. Check the Mac installer's SHA-256 hash. If it matches, double-click the ZIP
+   file to extract **UpScape Setup**.
 
    ```sh
-   shasum -a 256 -c UpScape-1.10-macOS-arm64-Setup.zip.sha256
+   shasum -a 256 UpScape-1.11-macOS-arm64-Setup.zip
    ```
 
 2. Open **UpScape Setup**. It is signed ad hoc, not by an identified developer:
@@ -175,6 +151,10 @@ requirements and discovery; it does not run model inference.
 Open an image, choose an AI model or classical filter, set the factor and process
 it. Compare the views and adjust Blend. **Variants** compares alternatives within
 the hardware limits above. S1-S8 store reusable setups.
+
+To reduce noise at the original size, select **OIDN3 denoiser** in **Classical
+Mode**. Set **Final factor** to **1×** and **Blend** to **1.000**. Adjust
+**Strength** from 50% to 100% in each pane. [How OIDN3 works](README.md#what-is-oidn3)
 
 Batch processing reuses the prepared processing choices and selected files.
 Choose the source/output folder, check the files, review settings and start.
@@ -205,8 +185,10 @@ The Graphics Interchange Format(c) is the Copyright property of CompuServe Incor
 
 ## Troubleshooting and privacy
 
-- Missing runtime/model files: repair the complete Windows installation or
-  unpack the verified Linux archive again. Start Linux through `UpScape.sh`.
+- If runtime or model files are missing, run the verified installer again to
+  repair or replace the installation.
+- If OIDN3 reports an unsupported GPU, check the OIDN3 row in the requirements
+  table. The other classical filters remain available.
 - Missing CUDA/cuDNN: select CPU, check System info and the log, and correct the
   optional system libraries before retrying GPU processing.
 
